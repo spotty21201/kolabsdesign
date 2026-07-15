@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 
 import { AssetCard } from '@/components/AssetCard';
 import { JsonLd } from '@/components/JsonLd';
+import { SEO_LANDING_PAGES } from '@/data/seoLandingPages';
 import { getAssets } from '@/lib/api';
 import { buildOrganizationJsonLd, buildPageMetadata, buildWebsiteJsonLd } from '@/lib/seo';
 
@@ -92,6 +93,21 @@ export default async function NowPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mb-14">
+        <div className="flex items-baseline justify-between mb-5 border-b border-ink/20 pb-3">
+          <h2 className="text-3xl font-serif text-ink">Strategic Topics</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {SEO_LANDING_PAGES.map((page) => (
+            <Link key={page.slug} href={`/${page.slug}`} className="group bg-white border border-ink/15 p-5 hover:border-orange/70 transition-colors">
+              <p className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-orange mb-3">{page.eyebrow}</p>
+              <h3 className="font-serif text-2xl text-charcoal mb-3 group-hover:text-primary transition-colors">{page.shortTitle}</h3>
+              <p className="text-sm text-charcoal/60 leading-relaxed line-clamp-4">{page.description}</p>
+            </Link>
+          ))}
         </div>
       </section>
 

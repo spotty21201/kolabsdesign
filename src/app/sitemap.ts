@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 
+import { SEO_LANDING_PAGES } from '@/data/seoLandingPages';
 import { getAssets } from '@/lib/api';
 import { SITE_URL, canonicalUrl, isProductionDeployment } from '@/lib/seo';
 
@@ -24,6 +25,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: canonicalUrl('/collab'),
       lastModified: now,
     },
+    ...SEO_LANDING_PAGES.map((page) => ({
+      url: canonicalUrl(`/${page.slug}`),
+      lastModified: now,
+    })),
   ];
 
   const assetRoutes: MetadataRoute.Sitemap = assets.map((asset) => ({
