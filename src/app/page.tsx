@@ -41,7 +41,7 @@ export default async function NowPage() {
 
         <div className="relative z-10">
           <span className="block font-serif font-bold text-xlg md:text-xl text-orange mb-0">
-            2026 Indonesia. GCC War. A cautious economy. Decisions matter.
+            2026 Indonesia: Straits of Hormuz War. MBG. Rupiah Weakens. Decisions matter.
           </span>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-charcoal leading-[1.0] tracking-tight text-balance mb-4">
             Decision intelligence for land, real estate, infrastructure, and capital deployment
