@@ -136,14 +136,6 @@ export default function CollabPage() {
                   </div>
 
                   <div className="flex flex-wrap gap-x-6 gap-y-3">
-                    {person.name === 'Doddy Samiaji' && (
-                      <Link
-                        href="/doddy-samiaji"
-                        className="inline-flex items-center text-xs font-sans font-bold uppercase tracking-widest text-primary hover:text-primary/70 transition-colors"
-                      >
-                        SEO Profile <span className="ml-1 text-orange">&rarr;</span>
-                      </Link>
-                    )}
                     {person.links.map((linkItem) => (
                       <Link
                         key={linkItem.label}
