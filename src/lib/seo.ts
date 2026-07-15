@@ -13,6 +13,24 @@ type SeoOverride = {
   description: string;
 };
 
+const CORE_SEO_KEYWORDS = [
+  'Doddy Samiaji',
+  'land development intelligence',
+  'land development feasibility',
+  'real estate decision intelligence',
+  'real estate AI',
+  'AI real estate development',
+  'AI master planning',
+  'AI masterplan',
+  'AI design',
+  'AI urban design',
+  'master planning simulator',
+  'real estate feasibility Indonesia',
+  'property development feasibility Indonesia',
+  'residual land value analysis',
+  'capital deployment',
+];
+
 type Crumb = {
   name: string;
   path: string;
@@ -143,6 +161,7 @@ export function buildPageMetadata({
   description,
   path,
   images,
+  keywords,
   type = 'website',
   indexable = true,
 }: {
@@ -150,6 +169,7 @@ export function buildPageMetadata({
   description: string;
   path: string;
   images?: Array<string | { url: string; alt?: string }>;
+  keywords?: string[];
   type?: PageType;
   indexable?: boolean;
 }): Metadata {
@@ -162,6 +182,7 @@ export function buildPageMetadata({
     metadataBase: new URL(SITE_URL),
     title,
     description,
+    keywords,
     alternates: {
       canonical: canonicalUrl(path),
     },
@@ -220,11 +241,12 @@ export function buildOrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_NAME,
+    alternateName: ['Kolabs Design', 'Kolabs.Design by Doddy Samiaji'],
     url: SITE_URL,
     logo: canonicalUrl('/logo-kolabs.png'),
     founder: buildDoddyPersonReference(),
     employee: [buildFaridPersonReference()],
-    knowsAbout: ['land strategy', 'real estate', 'infrastructure', 'capital deployment', 'decision systems'],
+    knowsAbout: CORE_SEO_KEYWORDS,
   };
 }
 
@@ -233,7 +255,10 @@ export function buildWebsiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
+    alternateName: ['Kolabs Design', 'Land Development Intelligence by Kolabs.Design'],
     url: SITE_URL,
+    description:
+      'Kolabs.Design builds land development intelligence, AI master planning, AI design, and real estate AI tools for feasibility and capital deployment decisions.',
   };
 }
 
@@ -255,7 +280,7 @@ export function buildCollabPersonJsonLd() {
         '@type': 'CollegeOrUniversity',
         name: 'University of Washington',
       },
-      knowsAbout: ['land strategy', 'real estate', 'infrastructure', 'capital deployment', 'decision systems'],
+      knowsAbout: CORE_SEO_KEYWORDS,
     },
     {
       '@context': 'https://schema.org',

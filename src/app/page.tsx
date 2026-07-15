@@ -10,10 +10,21 @@ import { getAssets } from '@/lib/api';
 import { buildOrganizationJsonLd, buildPageMetadata, buildWebsiteJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Kolabs.Design | Decision intelligence for land, real estate, infrastructure, and capital deployment',
+  title: 'Kolabs.Design | Land Development Intelligence, AI Master Planning & Real Estate AI',
   description:
-    'Kolabs.Design builds tools, cases, and research for land strategy, real estate, infrastructure planning, and capital deployment in Indonesia.',
+    'Kolabs.Design builds decision intelligence tools for land development, AI master planning, real estate feasibility, infrastructure strategy, and capital deployment in Indonesia.',
   path: '/',
+  keywords: [
+    'Doddy Samiaji',
+    'land development intelligence',
+    'AI master planning',
+    'AI design',
+    'real estate AI',
+    'real estate decision intelligence',
+    'land development feasibility',
+    'real estate feasibility Indonesia',
+    'master planning simulator',
+  ],
 });
 
 export default async function NowPage() {
@@ -44,10 +55,10 @@ export default async function NowPage() {
             2026 Indonesia: Straits of Hormuz War. MBG. Rupiah Weakens. Decisions matter.
           </span>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-charcoal leading-[1.0] tracking-tight text-balance mb-4">
-            Decision intelligence for land, real estate, infrastructure, and capital deployment
+            Land development intelligence for real estate, AI master planning, and capital deployment
           </h1>
           <p className="text-lg md:text-xl text-charcoal/60 max-w-3xl text-pretty mb-7 leading-relaxed">
-            Kolabs.Design is a Think Tank building tools, cases, and research at the intersection of design, development and generative AI.
+            Founded by Doddy Samiaji, Kolabs.Design builds real estate AI tools, feasibility cases, and research at the intersection of AI design, master planning, development strategy, and generative AI.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 mb-10">
             <Link
