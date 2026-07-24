@@ -6,7 +6,9 @@ import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Download } from 'lucide-react';
 
 import { JsonLd } from '@/components/JsonLd';
+import { ProjectVideos } from '@/components/ProjectVideos';
 import { StatusChip } from '@/components/StatusChip';
+import { getProjectVideos } from '@/data/projectVideos';
 import { getAssetBySlug } from '@/lib/api';
 import { buildAssetStructuredData, buildBreadcrumbJsonLd, buildPageMetadata, getAssetSeoProfile, getMetadataRobots } from '@/lib/seo';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -76,6 +78,7 @@ export default async function AssetDetailPage({
   const resolvedCtaUrl = isPlaceholderCta ? '/collab' : asset.ctaUrl;
   const isExternalCta = /^https?:\/\//.test(resolvedCtaUrl);
   const assetStructuredData = buildAssetStructuredData(asset);
+  const projectVideos = getProjectVideos(asset.slug);
 
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -248,6 +251,8 @@ export default async function AssetDetailPage({
           </section>
         )}
       </div>
+
+      <ProjectVideos videos={projectVideos} />
 
       <hr className="my-16 border-border-gray" />
 
