@@ -6,6 +6,15 @@ export interface ProjectVideo {
 }
 
 const PROJECT_VIDEOS: Record<string, ProjectVideo[]> = {
+  sitepilot: [
+    {
+      title: 'SitePilot — Development Intelligence for Real Estate',
+      description:
+        'Explore three development strategies and compare their spatial and planning implications before choosing a direction.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=FwUcc0RxXLA',
+      thumbnail: '/images/youtube/sitepilot-youtube-thumbnail.png',
+    },
+  ],
   'the-meeting-room': [
     {
       title: 'The Meeting Room — Product walkthrough',
